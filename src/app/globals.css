@@ -1,0 +1,88 @@
+@import "tailwindcss";
+@import "maplibre-gl/dist/maplibre-gl.css";
+
+@layer base {
+  :root {
+    --bg-main: #f8fafc;
+    --bg-card: rgba(255, 255, 255, 0.85);
+    --bg-card-hover: #ffffff;
+    --border-color: rgba(226, 232, 240, 0.8);
+    --text-primary: #0f172a;
+    --text-secondary: #475569;
+    --text-muted: #94a3b8;
+
+    --brand-primary: #0284c7;
+    --brand-primary-hover: #0369a1;
+    --brand-accent: #0d9488;
+
+    --status-ontime-bg: #dcfce7;
+    --status-ontime-text: #15803d;
+    --status-ontime-border: #86efac;
+
+    --status-delay-bg: #fef3c7;
+    --status-delay-text: #b45309;
+    --status-delay-border: #fcd34d;
+
+    --status-major-bg: #ffe4e6;
+    --status-major-text: #be123c;
+    --status-major-border: #fda4af;
+  }
+
+  .dark {
+    --bg-main: #0b0f19;
+    --bg-card: rgba(15, 23, 42, 0.75);
+    --bg-card-hover: rgba(30, 41, 59, 0.9);
+    --border-color: rgba(51, 65, 85, 0.6);
+    --text-primary: #f8fafc;
+    --text-secondary: #cbd5e1;
+    --text-muted: #64748b;
+
+    --brand-primary: #38bdf8;
+    --brand-primary-hover: #7dd3fc;
+    --brand-accent: #2dd4bf;
+
+    --status-ontime-bg: rgba(20, 83, 45, 0.35);
+    --status-ontime-text: #4ade80;
+    --status-ontime-border: rgba(74, 222, 128, 0.4);
+
+    --status-delay-bg: rgba(120, 53, 15, 0.35);
+    --status-delay-text: #fbbf24;
+    --status-delay-border: rgba(251, 191, 36, 0.4);
+
+    --status-major-bg: rgba(136, 19, 55, 0.35);
+    --status-major-text: #f43f5e;
+    --status-major-border: rgba(244, 63, 94, 0.4);
+  }
+}
+
+body {
+  background-color: var(--bg-main);
+  color: var(--text-primary);
+  font-family: var(--font-inter), system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  min-height: 100vh;
+}
+
+.glass-panel {
+  background: var(--bg-card);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid var(--border-color);
+  box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.05);
+}
+
+.pulse-glow {
+  box-shadow: 0 0 15px rgba(2, 132, 199, 0.5);
+  animation: pulseGlow 2s infinite ease-in-out;
+}
+
+@keyframes pulseGlow {
+  0% {
+    box-shadow: 0 0 5px rgba(2, 132, 199, 0.4);
+  }
+  50% {
+    box-shadow: 0 0 20px rgba(2, 132, 199, 0.8);
+  }
+  100% {
+    box-shadow: 0 0 5px rgba(2, 132, 199, 0.4);
+  }
+}
